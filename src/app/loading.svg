@@ -1,0 +1,55 @@
+<!-- Document/PDF trace progress icon -->
+<svg
+  viewBox="0 0 200 240"
+  width="120"
+  height="144"
+  aria-label="PDF loading"
+  role="img"
+  style="
+    /* set progress 0 → 1 from JS (e.g., 0.65 for 65%) */
+    --progress: 0;
+    display: block;
+  "
+>
+  <!-- BACK (optional faint track) -->
+  <path
+    d="M50 16 H120 L164 60 V212 Q164 224 152 224 H50 Q38 224 38 212 V28 Q38 16 50 16 Z
+       M120 16 V60 H164
+       M58 168 H142
+       M58 190 H108
+      "
+    fill="none"
+    stroke="currentColor"
+    opacity="0.15"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  
+  <!-- MAIN TRACE PATH (single normalized pathLength) -->
+  <path
+    id="doc-trace"
+    pathLength="100"
+    d="
+      M50 16 H120 L164 60 V212 Q164 224 152 224 H50 Q38 224 38 212 V28 Q38 16 50 16 Z
+      M120 16 V60 H164
+      M58 168 H142
+      M58 190 H108
+    "
+    fill="none"
+    stroke="currentColor"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    style="
+      /* trace only the portion equal to progress × 100 */
+      stroke-dasharray: calc(100 * var(--progress)) 100;
+      transition: stroke-dasharray 160ms linear;
+    "
+  />
+
+  <!-- Static 'PDF' badge (not part of the trace; purely decorative) -->
+  <rect x="58" y="96" width="84" height="36" rx="10" fill="currentColor" opacity="0.1"/>
+  <text x="100" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial"
+        font-size="18" font-weight="700" fill="currentColor">PDF</text>
+</svg>
